@@ -1,0 +1,315 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: #111827;
+  background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #fdf2f8 100%);
+}
+
+/* ---------- Card ---------- */
+.emi {
+  max-width: 880px;
+  margin: 56px auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(49, 46, 129, 0.25);
+  overflow: hidden;
+}
+
+/* ---------- Form side ---------- */
+.emi-form-side {
+  padding: 40px 36px;
+}
+
+.emi h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1e1b4b;
+}
+
+.emi-intro {
+  margin: 8px 0 28px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.emi-row {
+  margin-bottom: 20px;
+}
+
+.emi-row label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.emi-input {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f9fafb;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.emi-input:hover {
+  border-color: #c7d2fe;
+}
+
+.emi-input:focus-within {
+  border-color: #4f46e5;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+.emi-input.has-error {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.emi-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 14px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #111827;
+}
+
+.emi-input input::placeholder {
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+.emi-affix {
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.emi-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #dc2626;
+}
+
+.emi-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.emi-buttons button {
+  padding: 13px 22px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.emi-buttons .primary {
+  flex: 1;
+  border: 0;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #fff;
+  box-shadow: 0 8px 16px -6px rgba(79, 70, 229, 0.6);
+}
+
+.emi-buttons .primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 20px -6px rgba(79, 70, 229, 0.65);
+}
+
+.emi-buttons .secondary {
+  border: 1.5px solid #e5e7eb;
+  background: #fff;
+  color: #374151;
+}
+
+.emi-buttons .secondary:hover {
+  background: #f3f4f6;
+}
+
+.emi-buttons button:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.4);
+  outline-offset: 2px;
+}
+
+/* ---------- Result side ---------- */
+.emi-result-side {
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(160deg, #4338ca 0%, #312e81 100%);
+}
+
+.emi-result-content {
+  animation: fade-in 0.35s ease;
+}
+
+.emi-result-label {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c7d2fe;
+}
+
+.emi-result-emi {
+  margin: 6px 0 26px;
+  text-align: center;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.emi-breakdown {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emi-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 14px;
+  color: #e0e7ff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.emi-breakdown li span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emi-breakdown li b {
+  color: #fff;
+  font-weight: 600;
+}
+
+.emi-breakdown .total {
+  border-bottom: 0;
+  padding-bottom: 0;
+  font-size: 15px;
+  color: #fff;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.principal {
+  background: #34d399;
+}
+
+.dot.interest {
+  background: #fbbf24;
+}
+
+.emi-placeholder {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #c7d2fe;
+}
+
+/* ---------- Donut chart ---------- */
+.donut {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  margin: 0 auto;
+}
+
+.donut svg {
+  width: 100%;
+  height: 100%;
+}
+
+.donut circle {
+  fill: none;
+  stroke-width: 18;
+}
+
+.donut-interest {
+  stroke: #fbbf24;
+}
+
+.donut-principal {
+  stroke: #34d399;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center strong {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.donut-center span {
+  font-size: 12px;
+  color: #c7d2fe;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 720px) {
+  .emi {
+    grid-template-columns: 1fr;
+    margin: 16px;
+  }
+
+  .emi-form-side,
+  .emi-result-side {
+    padding: 28px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emi-result-content,
+  .emi-buttons button,
+  .donut-principal {
+    animation: none;
+    transition: none;
+  }
+}
